@@ -1,0 +1,7 @@
+{
+ "FileVersion":3,"Version":1,"VersionName":"1.0.0-beta",
+ "FriendlyName":"Screen Target Indicator","Category":"UI",
+ "Description":"Player-local world markers with distance and offscreen bearings.",
+ "IsBetaVersion":true,"CanContainContent":false,
+ "Modules":[{"Name":"ScreenTargetIndicator","Type":"Runtime","LoadingPhase":"Default"}]
+}
