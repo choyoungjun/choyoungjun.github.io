@@ -1,0 +1,6 @@
+{
+ "FileVersion":3,"Version":100,"VersionName":"1.0.0","FriendlyName":"Head Look At",
+ "Description":"Head-only target tracking with angular limits and smooth return for the AnimGraph Look At node.",
+ "Category":"Animation","CreatedBy":"SKOTOS LAB","CanContainContent":false,
+ "Modules":[{"Name":"HeadLookAt","Type":"Runtime","LoadingPhase":"Default"}]
+}

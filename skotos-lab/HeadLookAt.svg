@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#244054" fill="none"/></pattern><linearGradient id="fan" x2="0" y2="1"><stop stop-color="#52e5c1" stop-opacity=".42"/><stop offset="1" stop-color="#52e5c1" stop-opacity=".03"/></linearGradient></defs>
+<path fill="#0d1c2b" d="M0 0H640V360H0z"/><path fill="url(#grid)" d="M0 0H640V360H0z"/>
+<g transform="translate(320 253)" fill="none" stroke="#69efcf" stroke-width="2">
+<path d="M0 0L-197-72A210 210 0 0 1 197-72Z" fill="url(#fan)"/>
+<path d="M0 0V-224" stroke-dasharray="5 7"/><path d="M-97-35A103 103 0 0 1 97-35" stroke-opacity=".5"/>
+<rect x="-112" y="-17" width="224" height="60" rx="30" fill="#314961" stroke="#7394af"/>
+<g transform="rotate(38)"><path d="M0 0V-209" stroke-width="4"/><circle cy="-209" r="15" fill="#0d1c2b"/><circle cy="-209" r="6" fill="#69efcf"/><circle r="46" fill="#102537" stroke-width="4"/><path d="M0-63L-12-43H12Z" fill="#69efcf"/><path d="M-22-15H22" stroke-width="8" stroke-linecap="round"/></g>
+<g fill="#e3fffd" stroke="none" font-family="monospace" font-size="19" text-anchor="middle"><text x="-160" y="-49">−70°</text><text x="160" y="-49">+70°</text></g></g></svg>
