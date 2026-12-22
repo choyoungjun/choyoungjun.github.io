@@ -1,0 +1,77 @@
+{
+  "FileVersion": 3,
+  "Version": 100,
+  "VersionName": "1.0.0",
+  "FriendlyName": "SKOTOS Combat UI",
+  "Category": "UI",
+  "Description": "Independent UMG combat widgets with Data Asset styles",
+  "CreatedBy": "SKOTOS LAB",
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "SCUICore",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUIDamageNumber",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUIDamageDirection",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUIEnemyHealth",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUIBossEncounter",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUISkillCooldown",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUIBuffDebuff",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUIComboCounter",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUILowHealth",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUIBreakGauge",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUICastingBar",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUICombatNotice",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "SCUIInteractionPrompt",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
