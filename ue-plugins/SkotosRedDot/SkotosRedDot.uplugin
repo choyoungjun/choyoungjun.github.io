@@ -1,0 +1,18 @@
+{
+  "FileVersion": 3,
+  "Version": 100,
+  "VersionName": "1.0.0",
+  "FriendlyName": "SKOTOS Red Dot",
+  "Description": "Gameplay Tag notification counts and a UMG badge.",
+  "Category": "UI",
+  "CreatedBy": "SKOTOS",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "SkotosRedDot",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
