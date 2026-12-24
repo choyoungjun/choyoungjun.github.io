@@ -1,0 +1,91 @@
+{
+  "Build": "Local",
+  "Seed": 42,
+  "Plan": "",
+  "Runs": [
+    {
+      "Run": 1,
+      "State": "Failed",
+      "Cycles": 0,
+      "Passed": 0,
+      "PeakMB": 384,
+      "MinFPS": 58,
+      "Map": "Test",
+      "Pos": "",
+      "Action": "QA.Action.Move",
+      "Seconds": 0,
+      "ExitCode": 0,
+      "Issues": [
+        {
+          "Run": 1,
+          "Code": "CharacterStuck",
+          "Action": "QA.Action.Move",
+          "Map": "Test",
+          "Detail": "\uC88C\uD45C \uBCC0\uACBD \uC5C6\uC74C",
+          "Utc": "2026-12-24T18:34:55",
+          "Pos": ""
+        },
+        {
+          "Run": 1,
+          "Code": "UEError",
+          "Action": "QA.Action.Move",
+          "Map": "Test",
+          "Detail": "LogTest: Error: \u003Ctest\u003E 123",
+          "Utc": "2026-12-24T18:34:55",
+          "Pos": ""
+        },
+        {
+          "Run": 1,
+          "Code": "UEError",
+          "Action": "QA.Action.Move",
+          "Map": "Test",
+          "Detail": "LogTest: Error: \u003Ctest\u003E 456",
+          "Utc": "2026-12-24T18:34:55",
+          "Pos": ""
+        }
+      ]
+    },
+    {
+      "Run": 2,
+      "State": "Failed",
+      "Cycles": 0,
+      "Passed": 0,
+      "PeakMB": 384,
+      "MinFPS": 58,
+      "Map": "Test",
+      "Pos": "",
+      "Action": "QA.Action.Move",
+      "Seconds": 0,
+      "ExitCode": 0,
+      "Issues": [
+        {
+          "Run": 2,
+          "Code": "CharacterStuck",
+          "Action": "QA.Action.Move",
+          "Map": "Test",
+          "Detail": "\uC88C\uD45C \uBCC0\uACBD \uC5C6\uC74C",
+          "Utc": "2026-12-24T18:34:55",
+          "Pos": ""
+        },
+        {
+          "Run": 2,
+          "Code": "UEError",
+          "Action": "QA.Action.Move",
+          "Map": "Test",
+          "Detail": "LogTest: Error: \u003Ctest\u003E 123",
+          "Utc": "2026-12-24T18:34:55",
+          "Pos": ""
+        },
+        {
+          "Run": 2,
+          "Code": "UEError",
+          "Action": "QA.Action.Move",
+          "Map": "Test",
+          "Detail": "LogTest: Error: \u003Ctest\u003E 456",
+          "Utc": "2026-12-24T18:34:55",
+          "Pos": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+pipeline {
+    agent { label 'windows-qa' }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 10, unit: 'HOURS')
+        buildDiscarder(logRotator(numToKeepStr: '14'))
+    }
+    triggers { cron('TZ=Asia/Seoul\nH 22 * * *') }
+    parameters {
+        string(name: 'GAME_EXE', defaultValue: 'D:/QA/MyGame/Binaries/Win64/MyGame.exe', description: 'Development game binary')
+        string(name: 'QA_PLAN', defaultValue: '', description: 'Optional cooked scenario asset path')
+        string(name: 'REPORT_TO', defaultValue: '', description: 'Internal QA address, blank disables email')
+    }
+    stages {
+        stage('AutoQA') {
+            steps {
+                powershell '''
+                    $cfg=Get-Content settings.json -Raw -Encoding UTF8 | ConvertFrom-Json
+                    $cfg.Game=$env:GAME_EXE
+                    $cfg.Plan=$env:QA_PLAN
+                    $cfg.Output="Reports/$env:BUILD_NUMBER"
+                    $cfg.Sessions=8
+                    $cfg.Cycles=300
+                    $cfg.SessionSeconds=3600
+                    $cfg | ConvertTo-Json | Set-Content ci.json -Encoding UTF8
+                '''
+                bat 'call Run.cmd ci.json'
+            }
+        }
+    }
+    post {
+        always {
+            script {
+                def base = "Reports/${env.BUILD_NUMBER}"
+                archiveArtifacts artifacts: "${base}/**/*", excludes: '**/User/**,**/*.dmp,**/CrashContext.runtime-xml', allowEmptyArchive: true
+                if (params.REPORT_TO?.trim()) {
+                    emailext to: params.REPORT_TO.trim(),
+                        subject: "[AutoQA] ${env.JOB_NAME} #${env.BUILD_NUMBER} ${currentBuild.currentResult}",
+                        body: "AutoQA reports and session logs: ${env.BUILD_URL}artifact/\nConsole: ${env.BUILD_URL}console",
+                        attachmentsPattern: "${base}/*/index.html"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "Version": 100,
+  "VersionName": "1.0.0",
+  "FriendlyName": "SKOTOS AutoQA",
+  "Category": "Testing",
+  "CreatedBy": "SKOTOS",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "SkotosAutoQA",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

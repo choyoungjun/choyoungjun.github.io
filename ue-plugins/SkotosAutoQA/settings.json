@@ -1,0 +1,20 @@
+{
+  "Game": "D:/QA/MyGame/Binaries/Win64/MyGame.exe",
+  "Args": [
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-NoSound"
+  ],
+  "Plan": "",
+  "IsolateUserDir": true,
+  "Output": "Reports",
+  "Sessions": 3,
+  "Cycles": 10,
+  "Seed": 42,
+  "StartupSeconds": 120,
+  "SilenceSeconds": 75,
+  "SessionSeconds": 1800,
+  "PauseSeconds": 5,
+  "FailureLimit": 5
+}

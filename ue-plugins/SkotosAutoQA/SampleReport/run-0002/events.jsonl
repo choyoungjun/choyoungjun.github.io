@@ -1,0 +1,5 @@
+{"type":"start","code":"fixture","detail":"","map":"Test","fps":58,"mb":384}
+{"type":"begin","code":"QA.Action.Move","detail":"","map":"Test","fps":58,"mb":384}
+{"type":"pulse","code":"Alive","detail":"","map":"Test","fps":58,"mb":384}
+{"type":"issue","code":"CharacterStuck","detail":"\uC88C\uD45C \uBCC0\uACBD \uC5C6\uC74C","map":"Test","fps":58,"mb":384}
+{"type":"done","code":"Failed","detail":"","map":"Test","fps":58,"mb":384}
