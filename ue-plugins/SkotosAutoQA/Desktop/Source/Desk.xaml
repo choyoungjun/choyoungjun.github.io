@@ -1,0 +1,56 @@
+<Window x:Class="Desk" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="SKOTOS AutoQA" Width="1000" Height="765" MinWidth="820" MinHeight="655" WindowStartupLocation="CenterScreen" Background="#F1F4F8" FontFamily="Segoe UI, Malgun Gothic" Foreground="#192D40" FontSize="14" AllowDrop="True" Drop="Dropped">
+<Window.Resources>
+ <Style TargetType="Button">
+  <Setter Property="Background" Value="#E6ECF3"/><Setter Property="Foreground" Value="#203650"/><Setter Property="Padding" Value="17,10"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="5,0"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="7"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+  <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.44"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.8"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.6"/></Trigger></ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TextBox"><Setter Property="Padding" Value="9,6"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="BorderBrush" Value="#CED8E3"/><Setter Property="Background" Value="#F8FAFC"/><Setter Property="Margin" Value="0,0,5,0"/></Style>
+ <Style x:Key="Caption" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Foreground" Value="#496077"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Width" Value="91"/></Style>
+ <Style x:Key="Tile" TargetType="Border"><Setter Property="CornerRadius" Value="10"/><Setter Property="Padding" Value="17,11"/><Setter Property="Background" Value="White"/><Setter Property="Margin" Value="4,0"/></Style>
+ <Style x:Key="Value" TargetType="TextBlock"><Setter Property="FontSize" Value="26"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,3,0,0"/></Style>
+</Window.Resources>
+<DockPanel Background="#F1F4F8">
+ <Border DockPanel.Dock="Top" Background="#112539" Padding="25,16">
+  <DockPanel><Border DockPanel.Dock="Right" Background="#234258" Padding="15,7" CornerRadius="16" VerticalAlignment="Center"><TextBlock Name="State" Foreground="#80EBD2" Text="●  대기 중"/></Border>
+   <StackPanel Orientation="Horizontal"><TextBlock Text="SKOTOS" Foreground="#78E7CC" FontWeight="Bold" VerticalAlignment="Center"/><TextBlock Text="AutoQA" Foreground="White" FontWeight="SemiBold" FontSize="25" Margin="11,0,18,0"/><TextBlock Text="Unreal Engine 5.7    /    Win64" Foreground="#AAC1D6" VerticalAlignment="Center"/></StackPanel>
+  </DockPanel>
+ </Border>
+ <Grid Margin="22,16,22,18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <Border Grid.Row="0" CornerRadius="12" Background="White" Padding="20,15">
+   <StackPanel Name="Settings">
+    <DockPanel Margin="0,0,0,11"><TextBlock Text="테스트 설정" FontSize="18" FontWeight="Bold"/><TextBlock Name="Profile" HorizontalAlignment="Right" Foreground="#087766" VerticalAlignment="Center"/></DockPanel>
+    <DockPanel Margin="0,0,0,8"><TextBlock Text="프로젝트" Style="{StaticResource Caption}"/><Button DockPanel.Dock="Right" Click="Browse" Content="찾아보기"/><TextBox Name="FileBox" TextChanged="Changed" ToolTip=".uproject 또는 AutoQA가 설치된 Development .exe를 선택하세요."/></DockPanel>
+    <DockPanel Margin="0,0,0,8"><TextBlock Text="엔진 폴더" Style="{StaticResource Caption}"/><Button DockPanel.Dock="Right" Click="BrowseEngine" Content="직접 선택"/><TextBox Name="EngineBox"/></DockPanel>
+    <DockPanel Margin="0,0,0,8"><TextBlock Text="실행 모드" Style="{StaticResource Caption}"/><ComboBox Name="Mode" Width="195" Padding="8,7" SelectedIndex="0" SelectionChanged="ModeChanged"><ComboBoxItem>지정 횟수 플레이</ComboBoxItem><ComboBoxItem>장시간 반복</ComboBoxItem><ComboBoxItem>연결 검사 (2초)</ComboBoxItem><ComboBoxItem>모의 테스트 (게임 없이)</ComboBoxItem></ComboBox>
+     <TextBlock Margin="18,0,8,0" VerticalAlignment="Center" Text="세션당 회차"/><TextBox Width="63" Name="Cycles" Text="3"/>
+     <TextBlock Margin="15,0,8,0" VerticalAlignment="Center" Text="무응답 제한 (초)"/><TextBox Width="67" Name="TimeoutBox" Text="75" HorizontalAlignment="Left"/></DockPanel>
+    <DockPanel><TextBlock Text="시나리오" Style="{StaticResource Caption}"/><TextBlock DockPanel.Dock="Right" Text="비우면 기본 동작 사용" Foreground="#65798D" VerticalAlignment="Center" Margin="8,0,0,0"/><TextBox Name="Plan" ToolTip="선택 사항 · /Game/QA/DA_Battle.DA_Battle"/></DockPanel>
+    <TextBlock Name="Tip" FontSize="12" Foreground="#506881" Margin="0,10,0,0" TextWrapping="Wrap"/>
+   </StackPanel>
+  </Border>
+  <DockPanel Grid.Row="1" Margin="-5,13,-5,13">
+    <Button Name="Begin" Click="Start" Content="▶   테스트 시작" Background="#00796B" Foreground="White"/>
+    <Button Name="End" Click="Stop" Content="■   중지" IsEnabled="False"/>
+    <Button Name="Rebuild" Click="BuildOnly" Content="사본 생성 및 빌드"/>
+    <Button DockPanel.Dock="Right" Name="View" Content="리포트 열기 ↗" Click="ShowReport" Background="#233D5A" Foreground="White" IsEnabled="False"/>
+    <Button DockPanel.Dock="Right" Content="결과 폴더" Click="Folder"/>
+    <TextBlock/>
+  </DockPanel>
+  <UniformGrid Grid.Row="2" Rows="1" Margin="-4,0,-4,14">
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="세션"/><TextBlock Name="Session" Style="{StaticResource Value}" Text="—"/></StackPanel></Border>
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="완료 회차"/><TextBlock Name="Rounds" Style="{StaticResource Value}" Text="0"/></StackPanel></Border>
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="FPS"/><TextBlock Name="Fps" Style="{StaticResource Value}" Text="—"/></StackPanel></Border>
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="메모리 (MB)"/><TextBlock Name="Memory" Style="{StaticResource Value}" Text="—"/></StackPanel></Border>
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="이슈"/><TextBlock Name="Errors" Foreground="#BC354C" Style="{StaticResource Value}" Text="0"/></StackPanel></Border>
+  </UniformGrid>
+  <Border Grid.Row="3" Background="#112539" CornerRadius="11" Padding="17,12">
+   <DockPanel><DockPanel DockPanel.Dock="Top" Margin="0,0,0,7"><TextBlock Text="실행 기록" Foreground="White" FontWeight="SemiBold"/><TextBlock Name="Elapsed" Text="00:00:00" Foreground="#78E7CC" HorizontalAlignment="Right"/></DockPanel>
+    <TextBox Name="Journal" IsReadOnly="True" Background="Transparent" BorderThickness="0" Foreground="#C4DEEC" Padding="0" VerticalContentAlignment="Top" FontFamily="Consolas, Malgun Gothic" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="13"/>
+   </DockPanel>
+  </Border>
+ </Grid>
+</DockPanel>
+</Window>
